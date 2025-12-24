@@ -1,0 +1,125 @@
+﻿<Window x:Class="MasterFloorApp.EditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактирование заявки и партнера" Height="700" Width="900"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Bahnschrift Light SemiCondensed">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" BorderBrush="#0C4882" BorderThickness="0,0,0,2" Padding="0,0,0,15" Margin="0,0,0,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,10,10">
+                    <TextBlock Text="Наименование компании:" FontWeight="Bold" Foreground="Gray"/>
+                    <TextBox x:Name="PartnerNameBox" Height="25"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,10,10">
+                    <TextBlock Text="Тип партнера:" FontWeight="Bold" Foreground="Gray"/>
+                    <ComboBox x:Name="PartnerTypeComboBox" 
+                              Height="25"
+                              DisplayMemberPath="Title"
+                              SelectedValuePath="ID"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,0,0,10">
+                    <TextBlock Text="Рейтинг (0-10):" FontWeight="Bold" Foreground="Gray"/>
+                    <TextBox x:Name="RatingBox" Height="25" PreviewTextInput="NumberValidationTextBox"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,10,10">
+                    <TextBlock Text="Адрес:" FontWeight="Bold" Foreground="Gray"/>
+                    <TextBox x:Name="AddressBox" Height="25"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,0,0,10">
+                    <TextBlock Text="ФИО Директора:" FontWeight="Bold" Foreground="Gray"/>
+                    <TextBox x:Name="DirectorBox" Height="25" ToolTip="Введите Фамилию Имя Отчество через пробел"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,10,10">
+                    <TextBlock Text="Телефон:" FontWeight="Bold" Foreground="Gray"/>
+                    <TextBox x:Name="PhoneBox" Height="25"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="2" Grid.Column="1" Margin="0,0,10,10">
+                    <TextBlock Text="Email:" FontWeight="Bold" Foreground="Gray"/>
+                    <TextBox x:Name="EmailBox" Height="25"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="2" Grid.Column="2" Margin="0,0,0,10">
+                    <TextBlock Text="Статус заявки:" FontWeight="Bold" Foreground="#0C4882"/>
+                    <ComboBox x:Name="StatusComboBox" 
+                              Height="25"
+                              DisplayMemberPath="Title"
+                              SelectedValuePath="ID"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="3" Grid.ColumnSpan="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                    <Label x:Name="DateLabel" Content="Дата" Foreground="Gray" Margin="0,0,20,0" VerticalAlignment="Bottom"/>
+                    <TextBlock x:Name="TotalCostLabel" Text="Итого: 0,00 ₽" FontSize="20" FontWeight="Bold" Foreground="#0C4882"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" Background="#F0F8FF" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="100"/>
+                <ColumnDefinition Width="120"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Margin="5">
+                <TextBlock Text="Выберите товар из каталога:"/>
+                <ComboBox x:Name="ProductComboBox" DisplayMemberPath="Title" Height="25"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Margin="5">
+                <TextBlock Text="Количество:"/>
+                <TextBox x:Name="QuantityBox" Text="1" Height="25" PreviewTextInput="NumberValidationTextBox"/>
+            </StackPanel>
+
+            <Button Grid.Column="2" Content="Добавить" Margin="5" Background="#BBDCFA" Click="AddProduct_Click"/>
+        </Grid>
+
+        <ListView x:Name="OrderProductsListView" Grid.Row="2">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Наименование продукции" DisplayMemberBinding="{Binding Products.Title}" Width="350"/>
+                    <GridViewColumn Header="Кол-во" DisplayMemberBinding="{Binding Quantity}" Width="80"/>
+                    <GridViewColumn Header="Цена" DisplayMemberBinding="{Binding Products.MinCost, StringFormat={}{0:N2} ₽}" Width="100"/>
+                    <GridViewColumn Header="Действия" Width="100">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="Удалить" Background="#FFBABA" Click="DeleteButton_Click"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="Сохранить" Width="150" Height="30" Background="#0C4882" Foreground="White" Margin="0,0,10,0" Click="SaveButton_Click"/>
+            <Button Content="Назад" Width="100" Height="30" Click="BackButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
